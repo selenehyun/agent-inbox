@@ -1,0 +1,11 @@
+{
+  "name": "agent-inbox",
+  "owner": { "name": "selenehyun" },
+  "plugins": [
+    {
+      "name": "idea-inbox",
+      "source": "./claude-code",
+      "description": "Queue ideas mid-task; Claude picks them up once the current task is done."
+    }
+  ]
+}

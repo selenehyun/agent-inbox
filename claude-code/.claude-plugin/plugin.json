@@ -1,0 +1,34 @@
+{
+  "name": "idea-inbox",
+  "version": "0.30.0",
+  "description": "Queue ideas mid-task; Claude picks them up once the current task is done.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "clearAfterQueue": {
+      "type": "boolean",
+      "title": "+ 메모 보관 후 입력창 비우기",
+      "description": "'+ 내용'으로 인박스에 보관한 뒤 입력창에 남은 메시지를 비웁니다.",
+      "default": true
+    },
+    "suggestExamples": {
+      "type": "boolean",
+      "title": "패널에 대화 맞춤 예시 보여주기",
+      "description": "최근 대화 일부(최대 약 8천 자)를 Haiku에 보내 넣어볼 만한 아이디어를 만듭니다. 예시가 없을 때, 그리고 작업이 3번 끝날 때마다 한 번만 호출합니다.",
+      "default": true
+    },
+    "waitForBackground": {
+      "type": "boolean",
+      "title": "백그라운드 작업이 끝난 뒤에 넘기기",
+      "description": "백그라운드 작업(실행 중인 명령, 서브 에이전트 등)이 남아 있으면 인박스를 넘기지 않고 기다립니다. dev 서버·watch·tail -f 같은 상주 명령은 기다리지 않고, 그 밖의 쉘·모니터도 10분이 지나면 더 기다리지 않습니다.",
+      "default": true
+    },
+    "serviceAfterHours": {
+      "type": "number",
+      "title": "상주 명령으로 기억할 실행 시간(시간)",
+      "description": "백그라운드 쉘이 이 시간 넘게 켜져 있으면 그 명령을 상주 명령으로 기억해, 다음부터는 인박스가 기다리지 않습니다. /inbox services 로 목록을 보고 지웁니다.",
+      "default": 1,
+      "min": 0.25,
+      "max": 24
+    }
+  }
+}
